@@ -1,0 +1,12 @@
+embedding_model: "glove-wiki-gigaword-100"
+cache_dir: "/workspace/.cache/gensim"
+
+test_cases:
+  - words: ["Apple ", " BANANA", "mango", "car"]
+    expected: "car"
+  - words: ["python", "java", "ruby", "pizza"]
+    expected: "pizza"
+  - words: ["dog", "cat", "lion", "table"]
+    expected: "table"
+  - words: ["earth", "mars", "venus", "guitar"]
+    expected: "guitar"
