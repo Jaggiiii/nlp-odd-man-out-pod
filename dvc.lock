@@ -1,0 +1,59 @@
+schema: '2.0'
+stages:
+  predict:
+    cmd: python src/predict.py
+    deps:
+    - path: src/predict.py
+      hash: md5
+      md5: 96cae035685b293832f5cb618682f268
+      size: 1275
+    params:
+      params.yaml:
+        cache_dir: /workspace/.cache/gensim
+        embedding_model: glove-wiki-gigaword-100
+        test_cases:
+        - words:
+          - 'Apple '
+          - ' BANANA'
+          - mango
+          - car
+          expected: car
+        - words:
+          - python
+          - java
+          - ruby
+          - pizza
+          expected: pizza
+        - words:
+          - dog
+          - cat
+          - lion
+          - table
+          expected: table
+        - words:
+          - earth
+          - mars
+          - venus
+          - guitar
+          expected: guitar
+    outs:
+    - path: outputs/predictions.json
+      hash: md5
+      md5: b5eccec598c3b232f5a41f91abd48dc5
+      size: 1941
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: outputs/predictions.json
+      hash: md5
+      md5: b5eccec598c3b232f5a41f91abd48dc5
+      size: 1941
+    - path: src/evaluate.py
+      hash: md5
+      md5: f63994dd0511989d172a13863a3d630d
+      size: 515
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: 40ecde682cb8656f8a0c7438144f1d34
+      size: 98

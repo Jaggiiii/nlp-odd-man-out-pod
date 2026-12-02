@@ -1,0 +1,20 @@
+stages:
+  predict:
+    cmd: python src/predict.py
+    deps:
+      - src/predict.py
+    params:
+      - embedding_model
+      - cache_dir
+      - test_cases
+    outs:
+      - outputs/predictions.json
+
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+      - src/evaluate.py
+      - outputs/predictions.json
+    metrics:
+      - metrics.json:
+          cache: false
