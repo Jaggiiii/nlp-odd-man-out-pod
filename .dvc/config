@@ -1,4 +1,4 @@
 [core]
     remote = mygdrive
 ['remote "mygdrive"']
-    url = gdrive://130wWRbt23MRujOrDZ9tov0cxgCJZw-cv
+    url = /tmp/dvc-remote
